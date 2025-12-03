@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@nestjs/config": "^4.0.0",
     "@nestjs/jwt": "^11.0.1",
     "@nestjs/microservices": "^11.1.9",
     "@nestjs/mongoose": "^11.0.3",
