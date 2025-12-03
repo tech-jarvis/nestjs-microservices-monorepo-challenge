@@ -14,7 +14,7 @@
     "skipLibCheck": true,
     "moduleResolution": "node",
     "esModuleInterop": true,
-    "types": ["node"],
+    "types": ["node", "jest"],
     "paths": {
       "common/*": ["common/*"],
       "config/*": ["config/*"],
