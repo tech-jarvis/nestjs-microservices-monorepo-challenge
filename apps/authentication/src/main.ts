@@ -1,12 +1,16 @@
 import { NestFactory } from '@nestjs/core';
-import { ConfigService } from '@nestjs/config';
+import { MicroserviceOptions } from '@nestjs/microservices';
 import { AuthenticationModule } from './authentication.module';
+import { NetworkingService } from 'common/networking/networking.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AuthenticationModule);
-  const configService = app.get(ConfigService);
-  const port = configService.get<number>('app.port') ?? 3000;
+  const networkingService = app.get(NetworkingService);
 
-  await app.listen(port);
+  const microserviceOptions = networkingService.getAuthMicroserviceOptions() as MicroserviceOptions;
+  app.connectMicroservice(microserviceOptions);
+
+  await app.init();
+  await app.startAllMicroservices();
 }
 bootstrap();
