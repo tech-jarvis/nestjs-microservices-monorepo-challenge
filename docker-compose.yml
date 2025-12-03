@@ -12,7 +12,10 @@ services:
     depends_on:
       - mongo
     environment:
-      - MONGO_URI=mongodb://mongo:27017/auth_db
+      - DATABASE_URI=mongodb://mongo:27017/auth_db
+      - DATABASE_NAME=auth_db
+      - AUTH_SERVICE_HOST=0.0.0.0
+      - AUTH_SERVICE_PORT=4001
     ports:
       - "4001:4001"
 
@@ -21,8 +24,9 @@ services:
     depends_on:
       - authentication
     environment:
-      - AUTH_TCP_HOST=authentication
-      - AUTH_TCP_PORT=4001
+      - AUTH_SERVICE_HOST=authentication
+      - AUTH_SERVICE_PORT=4001
+      - APP_PORT=3000
     ports:
       - "3000:3000"
 

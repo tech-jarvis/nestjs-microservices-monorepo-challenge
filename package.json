@@ -21,6 +21,7 @@
   "devDependencies": {
     "@commitlint/cli": "^20.1.0",
     "@commitlint/config-conventional": "^20.0.0",
+    "@nestjs/cli": "^11.0.0",
     "@nestjs/testing": "^11.1.9",
     "@types/jest": "^30.0.0",
     "@types/passport-jwt": "^4.0.1",
@@ -44,6 +45,11 @@
     "prepare": "husky",
     "test": "jest --runInBand",
     "test:unit": "jest --config jest.unit.json --runInBand",
-    "test:e2e": "jest --config jest.e2e.json --runInBand"
+    "test:e2e": "jest --config jest.e2e.json --runInBand",
+    "build:gateway": "nest build gateway",
+    "build:authentication": "nest build authentication",
+    "build": "npm run build:gateway && npm run build:authentication",
+    "start:prod:gateway": "node dist/apps/gateway/main.js",
+    "start:prod:authentication": "node dist/apps/authentication/main.js"
   }
 }
