@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { ClientsModule } from '@nestjs/microservices';
 import { PassportModule } from '@nestjs/passport';
+import { StringValue } from 'ms';
 import { NetworkingModule } from 'common/networking/networking.module';
 import { NetworkingService } from 'common/networking/networking.service';
 import { AuthController } from './auth.controller';
@@ -17,10 +18,13 @@ import { JwtStrategy } from './strategies/jwt.strategy';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        secret: configService.get<string>('auth.jwtSecret'),
-        signOptions: { expiresIn: configService.get<string>('auth.jwtExpiresIn') },
-      }),
+      useFactory: (configService: ConfigService) => {
+        const expiresIn = (configService.get<string>('auth.jwtExpiresIn') ?? '1h') as StringValue;
+        return {
+          secret: configService.get<string>('auth.jwtSecret'),
+          signOptions: { expiresIn },
+        };
+      },
     }),
     ClientsModule.registerAsync([
       {

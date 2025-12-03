@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { LoggingModule } from 'core/logging/logging.module';
 import { NetworkingModule } from 'common/networking/networking.module';
 import { AuthenticationController } from './authentication.controller';
 import { AuthenticationService } from './authentication.service';
@@ -16,6 +17,7 @@ import microserviceConfig from '../../../config/microservice.config';
       envFilePath: ['.env'],
       load: [appConfig, authConfig, databaseConfig, microserviceConfig],
     }),
+    LoggingModule,
     NetworkingModule,
     UsersModule,
   ],

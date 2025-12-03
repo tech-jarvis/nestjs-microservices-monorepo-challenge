@@ -15,7 +15,7 @@
     "moduleResolution": "node16",
     "esModuleInterop": true,
     "types": ["node", "jest"],
-    "ignoreDeprecations": "6.0",
+    "ignoreDeprecations": "5.0",
     "paths": {
       "common/*": ["common/*"],
       "config/*": ["config/*"],
