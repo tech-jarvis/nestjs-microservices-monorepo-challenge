@@ -14,7 +14,13 @@
     "skipLibCheck": true,
     "moduleResolution": "node",
     "esModuleInterop": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "common/*": ["common/*"],
+      "config/*": ["config/*"],
+      "core/*": ["core/*"],
+      "apps/*": ["apps/*"]
+    }
   },
   "exclude": ["node_modules", "dist"]
 }
