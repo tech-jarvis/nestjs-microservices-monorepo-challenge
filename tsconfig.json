@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "module": "Node16",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "es2017",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "moduleResolution": "node16",
+    "esModuleInterop": true,
+    "types": ["node", "jest"],
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "common/*": ["common/*"],
+      "config/*": ["config/*"],
+      "core/*": ["core/*"],
+      "apps/*": ["apps/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

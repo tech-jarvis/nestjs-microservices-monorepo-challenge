@@ -1,27 +1,25 @@
-# Use latest Node 22 LTS Alpine
-FROM node:22-alpine
-
-# Set working directory
+FROM node:22-alpine AS builder
 WORKDIR /usr/src/app
 
-# Copy root package files
 COPY package*.json ./
 COPY tsconfig*.json ./
-
-# Copy gateway-specific package files
+COPY nest-cli.json ./
 COPY apps/gateway/package*.json ./apps/gateway/
+COPY config ./config
+COPY common ./common
+COPY core ./core
+COPY apps ./apps
 
-# Install dependencies
 RUN npm install
+RUN npm run build:gateway
 
-# Copy source code
-COPY . .
+FROM node:22-alpine AS runner
+WORKDIR /usr/src/app
 
-# Build the gateway
-RUN npm run build
+COPY package*.json ./
+COPY --from=builder /usr/src/app/dist ./dist
 
-# Expose gateway HTTP port (example)
+ENV NODE_ENV=production
 EXPOSE 3000
 
-# Start gateway app
-CMD ["npm", "run", "start:prod", "--workspace", "gateway"]
+CMD ["node", "dist/apps/gateway/main.js"]
