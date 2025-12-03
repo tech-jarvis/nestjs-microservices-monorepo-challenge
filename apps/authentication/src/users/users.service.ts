@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { UsersRepository } from './users.repository';
 import { UserDocument } from './schemas/user.schema';
 
@@ -6,11 +6,16 @@ import { UserDocument } from './schemas/user.schema';
 export class UsersService {
   constructor(private readonly usersRepository: UsersRepository) {}
 
-  create(data: { name: string; email: string; password: string }): Promise<UserDocument> {
+  async register(data: { name: string; email: string; password: string }): Promise<UserDocument> {
+    const existing = await this.usersRepository.findByEmail(data.email);
+    if (existing) {
+      throw new ConflictException('User already exists with this email');
+    }
+
     return this.usersRepository.create(data);
   }
 
-  findAll(): Promise<UserDocument[]> {
+  getUsers(): Promise<UserDocument[]> {
     return this.usersRepository.findAll();
   }
 
