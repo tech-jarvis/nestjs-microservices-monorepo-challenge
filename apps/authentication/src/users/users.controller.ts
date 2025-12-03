@@ -15,4 +15,9 @@ export class UsersController {
   getUsers() {
     return this.usersService.getUsers();
   }
+
+  @MessagePattern({ cmd: 'users.login' })
+  login(@Payload() data: { email: string; password: string }) {
+    return this.usersService.login(data);
+  }
 }
