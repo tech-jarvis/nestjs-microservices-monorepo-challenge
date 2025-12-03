@@ -2,6 +2,9 @@ services:
   mongo:
     image: mongo:latest
     restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=dbadmin
+      - MONGO_INITDB_ROOT_PASSWORD=dbadmin
     ports:
       - "27017:27017"
     volumes:
@@ -12,7 +15,7 @@ services:
     depends_on:
       - mongo
     environment:
-      - DATABASE_URI=mongodb://mongo:27017/auth_db
+      - DATABASE_URI=mongodb://dbadmin:dbadmin@mongo:27017/auth_db?authSource=admin
       - DATABASE_NAME=auth_db
       - AUTH_SERVICE_HOST=0.0.0.0
       - AUTH_SERVICE_PORT=4001
