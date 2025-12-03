@@ -1,0 +1,30 @@
+services:
+  mongo:
+    image: mongo:latest
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  authentication:
+    build: ./apps/authentication
+    depends_on:
+      - mongo
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/auth_db
+    ports:
+      - "4001:4001"
+
+  gateway:
+    build: ./apps/gateway
+    depends_on:
+      - authentication
+    environment:
+      - AUTH_TCP_HOST=authentication
+      - AUTH_TCP_PORT=4001
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo_data:
