@@ -17,6 +17,7 @@ FROM node:22-alpine AS runner
 WORKDIR /usr/src/app
 
 COPY package*.json ./
+COPY --from=builder /usr/src/app/node_modules ./node_modules
 COPY --from=builder /usr/src/app/dist ./dist
 
 ENV NODE_ENV=production

@@ -25,6 +25,14 @@ async function bootstrap() {
     .setTitle('Gateway API')
     .setDescription('Public HTTP API for authentication')
     .setVersion('1.0.0')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+      'bearer',
+    )
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, document);

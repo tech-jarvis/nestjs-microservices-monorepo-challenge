@@ -21,6 +21,10 @@ export class NetworkingService {
   }
 
   getAuthClientOptions(): ClientOptions {
-    return this.getAuthMicroserviceOptions();
+    const { host, port } = this.getAuthTcpOptions();
+    return {
+      transport: Transport.TCP,
+      options: { host, port },
+    };
   }
 }

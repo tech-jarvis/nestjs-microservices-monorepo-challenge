@@ -1,4 +1,4 @@
-import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { JwtService } from '@nestjs/jwt';
 import { lastValueFrom } from 'rxjs';
@@ -8,15 +8,13 @@ import { LoginRequestDto } from './dto/login-request.dto';
 import { LoginResponseDto } from './dto/login-response.dto';
 
 @Injectable()
-export class AuthService implements OnModuleInit {
+export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     @Inject('AUTH_SERVICE') private readonly authClient: ClientProxy,
     private readonly jwtService: JwtService,
   ) {}
-
-  async onModuleInit(): Promise<void> {
-    await this.authClient.connect();
-  }
 
   registerUser(payload: RegisterUserRequestDto): Promise<UserResponseDto> {
     return lastValueFrom(this.authClient.send({ cmd: 'users.register' }, payload));
